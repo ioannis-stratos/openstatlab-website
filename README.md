@@ -1,122 +1,45 @@
-
 # OpenStatLab
 
-### Free, Open-Source Statistical Software for Scientific Research
+### Open-source tools for research data
 
-**OpenStatLab** is a free, open-source statistical analysis application developed by **Ioannis Stratos**.
-
-Designed with clinical and scientific research in mind, OpenStatLab provides accessible statistical tools through a browser-based interface without requiring commercial software subscriptions.
+**OpenStatLab** is a family of four free tools developed by **Ioannis Stratos**. Each one is a single HTML file that opens in a modern browser, without installation.
 
 **Website:** https://openstatlab.com
 
-**License:** MIT License  
-**Status:** Beta / Research software  
-**Developer:** Ioannis Stratos (independent project)
+**Status:** Alpha version (v. 1.0-alpha)  
+**License:** MIT License
 
----
+| Tool | What it does | File |
+|---|---|---|
+| **Statistics** | 22 statistical methods, sample size and power, reports | [OpenStatLab_Statistics.html](current/OpenStatLab_Statistics.html) |
+| **Database** | Enter, check and summarise study data in structured tables | [OpenStatLab_Database.html](current/OpenStatLab_Database.html) |
+| **Measurement** | Measure lengths, angles, areas and gray values in images | [OpenStatLab_Measurement.html](current/OpenStatLab_Measurement.html) |
+| **Plots** | 13 chart types, export as SVG, PNG or PowerPoint | [OpenStatLab_Plots.html](current/OpenStatLab_Plots.html) |
 
-## Key Features
+Saving a database to a folder in **Database** requires Chrome or Edge.
 
-- Free and open-source software
-- Offline statistical analysis
-- Browser-based interface
-- Desktop applications for Windows, macOS and Linux
-- No commercial subscription required
-- Statistical methods for clinical and scientific research
-- Statistical visualizations and graphical outputs
-- Tools supporting statistical analysis and study planning
+Earlier versions, including the desktop version 1.3.8, are available in the [`Archive`](Archive/) directory.
 
-## Statistical Methods
+## Important notice
 
-OpenStatLab includes methods and tools for:
+This software is a hobby project. It is neither a medical device nor certified or professional software. Do not use it for diagnostic reporting, diagnosis or treatment decisions.
 
-- Descriptive statistics
-- Normality testing
-- Parametric and nonparametric hypothesis tests
-- Paired and independent group comparisons
-- Analysis of variance (ANOVA)
-- Correlation analysis
-- Linear and logistic regression
-- Survival analysis
-- Statistical visualization
-- Sample size and power analysis
+It may contain errors. Always verify your results with established software.
 
-Available methods and functionality may vary between software versions.
+Privacy: Please make sure that the way you use the software does not violate the law of your country.
 
-## Download
+## Feedback
 
-Download the latest available version from:
-
-**https://openstatlab.com**
-
-Individual packages are available in the [`current`](current/) directory.
-
-| Platform | Download |
-|---|---|
-| Browser / Offline HTML | [OpenStatLab.html](current/OpenStatLab.html) |
-| Windows | [Windows Installer](current/OpenStatLab_setup.exe) |
-| macOS Apple Silicon | [Apple Silicon ZIP](current/OpenStatLab_Silicon.zip) |
-| macOS Intel | [Intel Mac ZIP](current/OpenStatLab_Mac_Intel.zip) |
-| Linux (Debian/Ubuntu x86-64) | [Linux DEB](current/OpenStatLab_amd64.deb) |
-
-Previous versions are available in the [`Archive`](Archive/) directory.
-
-## Privacy and Offline Use
-
-OpenStatLab is designed to perform statistical calculations locally.
-
-The standalone HTML version can be used offline in a compatible browser.
-
-The project does not require a cloud-based statistical analysis service.
-
-Users remain responsible for protecting their data and complying with applicable institutional data protection policies.
-
-## Development
-
-OpenStatLab was independently developed by **Ioannis Stratos**, with assistance from generative artificial intelligence.
-
-The project is not an official product of any university, hospital or commercial institution.
-
-The goal is to make statistical analysis accessible to researchers, students and other interested users.
-
-## Scientific Validation and Disclaimer
-
-**OpenStatLab is currently beta research software.**
-
-Statistical algorithms and outputs may not have undergone complete independent validation.
-
-Users should verify important results using established statistical software, such as R, particularly before scientific publication.
-
-OpenStatLab is provided for research and educational purposes and should not be used as the sole basis for clinical or other consequential decisions.
-
-The software is provided "as is", without warranty of any kind, as described in the MIT License.
-
-## Feedback and Contributions
-
-Feedback, suggestions, bug reports and contributions are welcome.
-
-If you encounter a problem or would like to suggest an improvement, please contact:
-
-**ioannis.stratos@outlook.com**
-
-You can also use the GitHub Issues section to report bugs or suggest new features.
+Feel free to contact me if you have any ideas to improve the software: **ioannis.stratos@outlook.com**
 
 ## Citation
 
-If you use OpenStatLab in scientific work, please consider citing the software:
+Stratos I. *OpenStatLab Statistics: An Open-Source Statistical Software for Clinical Research*. Version 1.0-alpha [software]. 2026. Available from: http://openstatlab.com
 
-Stratos I. *OpenStatLab: Open-Source Statistical Software for Scientific Research*. Computer software. 2026. Available at: https://openstatlab.com
+Please name the tool and the exact version you used. Each tool shows its own citation under "Cite".
 
-Please specify the exact software version used in your analysis.
+## Technical details and licences
 
-## License
+Developed by Ioannis Stratos with the assistance of generative artificial intelligence. Licensed under the [MIT License](LICENSE).
 
-Copyright (c) 2026 Ioannis Stratos.
-
-OpenStatLab is distributed under the **MIT License**.
-
-See the [LICENSE](LICENSE) file for details.
-
----
-
-**OpenStatLab — Open Statistics. Accessible Research.**
+Statistics and Plots include SheetJS Community Edition 0.20.3 (Apache License 2.0).
