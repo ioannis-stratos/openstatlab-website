@@ -90,6 +90,11 @@ nav hr{border:0;border-top:1px solid #e9eff4;margin:6px 8px}
 .start{padding:19px 20px;background:#eef8f5;border:1px solid #bcded1;border-radius:12px}
 .start h1{margin:0 0 14px;font-size:18px;letter-spacing:-.3px;color:#23594d}
 .start p{margin:0 0 14px;color:#486b60}
+.start-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#bClipboard2{min-height:38px;padding:8px 13px;border-color:#bcded1;background:#fff;font-weight:650}
+#bClipboard2:hover{border-color:#86bfb0;background:#f2faf7}
+.dark #bClipboard2{border-color:#2d5048;background:#142b25;color:#b8eadc}
+.dark #bClipboard2:hover{background:#1b3c33;border-color:#527f73}
 .notices{display:grid;gap:9px;margin:18px 0 0;padding:15px 17px;border:1px solid #ead2bd;border-left:4px solid #b4632a;border-radius:9px;background:#fdf7f1}
 .notices h3{margin:0;font-size:14px;color:#8a4315}
 .notices p{margin:1px 0 0;color:#5f4a3b;line-height:1.55}
@@ -251,6 +256,7 @@ body{grid-template:auto auto minmax(0,1fr) auto auto/auto minmax(0,1fr) auto}
   <label class="osf-lang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><select id="lang"></select></label>
   <div class="launch">
     <button id="bOpen" class="pri" data-t="openImg"></button>
+    <button id="bClipboard" type="button" data-t="importClipboard" data-tt="clipboardTip"></button>
     <div class="menu"><button id="bPng" aria-haspopup="true"><b data-t="exportImg" style="font-weight:inherit"></b> ▾</button><div id="mPng" hidden><button data-png="full" data-t="pngFull"></button><button data-png="view" data-t="pngView"></button></div></div>
     <button id="bHelp" data-t="help" data-k="F1"></button>
   </div>
@@ -283,7 +289,7 @@ body{grid-template:auto auto minmax(0,1fr) auto auto/auto minmax(0,1fr) auto}
 </div>
 <main id="stage">
   <canvas id="cv"></canvas>
-  <div id="empty"><div class="card"><div class="start"><h1 data-t="drop"></h1><button class="pri" id="bOpen2" data-t="openImg"></button></div></div></div>
+  <div id="empty"><div class="card"><div class="start"><h1 data-t="drop"></h1><div class="start-actions"><button class="pri" id="bOpen2" data-t="openImg"></button><button type="button" id="bClipboard2" data-t="importClipboard" data-tt="clipboardTip"></button></div></div></div></div>
   <div id="strip"></div>
   <div id="flag" data-t="flipped" hidden></div>
 </main>
@@ -336,6 +342,10 @@ const STR = {
  sub:['Image measurement in one file','Bildmessung in einer Datei','Medición de imágenes en un archivo','Mesure d’images en un seul fichier','Μέτρηση εικόνων σε ένα αρχείο','单文件图像测量'],
  language:['Language','Sprache','Idioma','Langue','Γλώσσα','语言'],
  openImg:['Open image','Bild öffnen','Abrir imagen','Ouvrir une image','Άνοιγμα εικόνας','打开图像'],
+ importClipboard:['Import from Clipboard','Aus Zwischenablage importieren','Importar del portapapeles','Importer du presse-papiers','Εισαγωγή από το πρόχειρο','从剪贴板导入'],
+ clipboardTip:['Import a copied image or screenshot. You can also paste with Ctrl+V (Mac: ⌘+V).','Kopiertes Bild oder Screenshot importieren. Auch mit Strg+V (Mac: ⌘+V) möglich.','Importar una imagen o captura copiada. También puede pegar con Ctrl+V (Mac: ⌘+V).','Importer une image ou une capture copiée. Vous pouvez aussi coller avec Ctrl+V (Mac : ⌘+V).','Εισαγωγή αντιγραμμένης εικόνας ή στιγμιότυπου. Επικόλληση και με Ctrl+V (Mac: ⌘+V).','导入已复制的图像或截图，也可按 Ctrl+V（Mac：⌘+V）粘贴。'],
+ clipNoImage:['No image found in the clipboard. Copy an image or screenshot first.','Kein Bild in der Zwischenablage. Bitte zuerst ein Bild oder einen Screenshot kopieren.','No hay ninguna imagen en el portapapeles. Copie primero una imagen o captura.','Aucune image dans le presse-papiers. Copiez d’abord une image ou une capture.','Δεν βρέθηκε εικόνα στο πρόχειρο. Αντιγράψτε πρώτα μια εικόνα ή ένα στιγμιότυπο.','剪贴板中没有图像。请先复制图像或截图。'],
+ clipPaste:['Direct clipboard access is unavailable. Paste the image with Ctrl+V (Mac: ⌘+V).','Direkter Zugriff auf die Zwischenablage nicht möglich. Bild mit Strg+V (Mac: ⌘+V) einfügen.','No se puede acceder directamente al portapapeles. Pegue la imagen con Ctrl+V (Mac: ⌘+V).','Accès direct au presse-papiers indisponible. Collez l’image avec Ctrl+V (Mac : ⌘+V).','Δεν είναι δυνατή η άμεση πρόσβαση στο πρόχειρο. Επικολλήστε την εικόνα με Ctrl+V (Mac: ⌘+V).','无法直接访问剪贴板。请按 Ctrl+V（Mac：⌘+V）粘贴图像。'],
  exportImg:['Export image','Bild exportieren','Exportar imagen','Exporter l’image','Εξαγωγή εικόνας','导出图像'],
  pngFull:['Whole image with measurements (PNG)','Ganzes Bild mit Messungen (PNG)','Imagen completa con mediciones (PNG)','Image entière avec mesures (PNG)','Ολόκληρη η εικόνα με μετρήσεις (PNG)','整幅图像及测量（PNG）'],
  pngView:['Current view with measurements (PNG)','Aktueller Ausschnitt mit Messungen (PNG)','Vista actual con mediciones (PNG)','Vue actuelle avec mesures (PNG)','Τρέχουσα προβολή με μετρήσεις (PNG)','当前视图及测量（PNG）'],
@@ -1329,6 +1339,69 @@ function resetView(){V.rot=0;V.flip=false;lut={b:0,c:0,inv:false};syncLut();fit(
 function syncLut(live){$('bri').value=lut.b;$('con').value=lut.c;needLut=live?1:2;refresh();}
 $('file').onchange=e=>{openFile(e.target.files[0]);e.target.value='';};
 $('bOpen').onclick=$('bOpen2').onclick=()=>$('file').click();
+
+/* Clipboard image import: use the same local image pipeline and replacement confirmation. */
+let clipboardBusy=false;
+const clipboardBlocked=()=>!!document.querySelector('dialog[open]');
+const clipboardTypes=['image/png','image/jpeg','image/webp','image/bmp','image/x-ms-bmp','image/gif','image/avif','image/tiff'];
+const orderedImageType=types=>clipboardTypes.find(type=>types.includes(type));
+async function openClipboardBlob(blob,type){
+  if(!blob||!blob.size){toast(tr('clipNoImage'));return;}
+  if(clipboardBlocked())return;
+  try{
+    // Common clipboard images are PNG or JPEG. Other decodable raster images
+    // are converted locally at original pixel dimensions, without resizing.
+    if(type!=='image/png'&&type!=='image/jpeg'){
+      const url=URL.createObjectURL(blob);
+      try{
+        const im=new Image();im.src=url;await im.decode();
+        const c=mkCanvas(im.naturalWidth,im.naturalHeight);
+        c.getContext('2d').drawImage(im,0,0);
+        blob=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(new Error('PNG conversion failed')),'image/png'));
+        type='image/png';
+      }finally{URL.revokeObjectURL(url);}
+    }
+    if(!clipboardBlocked())await openFile(new File([blob],type==='image/jpeg'?'clipboard.jpg':'clipboard.png',{type}));
+  }catch(_){toast(tr('mLoad'));}
+}
+async function importClipboard(){
+  if(clipboardBusy||clipboardBlocked())return;
+  clipboardBusy=true;
+  try{
+    let items;
+    // Clipboard reads require an explicit user gesture and browser permission.
+    try{
+      if(!navigator.clipboard||typeof navigator.clipboard.read!=='function'){toast(tr('clipPaste'));return;}
+      items=await navigator.clipboard.read();
+    }catch(_){toast(tr('clipPaste'));return;}
+    // Prefer lossless PNG, then JPEG, then another supported raster format.
+    const types=items.flatMap(item=>Array.from(item.types));
+    const type=orderedImageType(types);
+    if(!type){toast(tr('clipNoImage'));return;}
+    let blob;
+    try{blob=await items.find(item=>item.types.includes(type)).getType(type);}
+    catch(_){toast(tr('clipPaste'));return;}
+    await openClipboardBlob(blob,type);
+  }finally{clipboardBusy=false;}
+}
+$('bClipboard').onclick=$('bClipboard2').onclick=importClipboard;
+// Native paste works even in browsers that do not allow direct clipboard reads.
+// Never intercept normal text paste in form fields or while a dialog is open.
+document.addEventListener('paste',async e=>{
+  if(clipboardBusy||clipboardBlocked())return;
+  if(e.target instanceof Element&&(e.target.closest('input,textarea,select')||e.target.isContentEditable))return;
+  const data=e.clipboardData;
+  if(!data)return;
+  const items=Array.from(data.items||[]).filter(item=>item.kind==='file');
+  const files=Array.from(data.files||[]);
+  const type=orderedImageType([...items.map(item=>item.type),...files.map(file=>file.type)]);
+  if(!type)return;
+  const blob=items.find(item=>item.type===type)?.getAsFile()||files.find(file=>file.type===type);
+  if(!blob)return;
+  e.preventDefault();
+  clipboardBusy=true;
+  try{await openClipboardBlob(blob,type);}finally{clipboardBusy=false;}
+});
 addEventListener('dragover',e=>{e.preventDefault();$('stage').classList.add('drop');});
 addEventListener('dragleave',e=>{if(!e.relatedTarget)$('stage').classList.remove('drop');});
 addEventListener('drop',e=>{e.preventDefault();$('stage').classList.remove('drop');if(e.dataTransfer.files[0]&&!document.querySelector('dialog[open]'))openFile(e.dataTransfer.files[0]);});
